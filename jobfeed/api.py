@@ -2,6 +2,7 @@
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from urllib.parse import urlparse, parse_qs
 import json
+import os
 
 from jobfeed.feed import load, search
 
@@ -52,19 +53,20 @@ class JobFeedHandler(BaseHTTPRequestHandler):
 
 
 def run():
-    host = "127.0.0.1"
-    port = 8000
+    host = "0.0.0.0"
+    port = int(os.environ.get("PORT", 8000))
 
     server = HTTPServer((host, port), JobFeedHandler)
 
     print("\n====================================")
     print("          JOB FEED API")
     print("====================================")
-    print(f"Server: http://{host}:{port}")
+    print(f"Server listening on: {host}:{port}")
+    print(f"Open in browser: http://localhost:{port}/jobs")
     print("\nAvailable endpoints:")
-    print(f"All fresher jobs: http://{host}:{port}/jobs")
-    print(f"Hyderabad: http://{host}:{port}/jobs?city=Hyderabad")
-    print(f"Pune analysts: http://{host}:{port}/jobs?city=Pune&q=analyst")
+    print(f"All fresher jobs: http://localhost:{port}/jobs")
+    print(f"Hyderabad: http://localhost:{port}/jobs?city=Hyderabad")
+    print(f"Pune analysts: http://localhost:{port}/jobs?city=Pune&q=analyst")
     print("====================================")
     print("Press Ctrl+C to stop the server.\n")
 
