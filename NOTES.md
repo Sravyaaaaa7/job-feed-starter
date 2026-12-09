@@ -3,7 +3,9 @@ Implementation:
 -What Was Broken:
 
 1.Fixed the indentation issue in normalize_city() that was stopping the code from running.
+
 2.Fixed experience parsing using min() so jobs like "0-2 yrs" are correctly considered for freshers.
+
 3.Fixed duplicate detection so capitalization differences don't create duplicate jobs.
 
 -What I Changed:
