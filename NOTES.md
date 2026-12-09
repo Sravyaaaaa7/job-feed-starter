@@ -11,13 +11,17 @@ Implementation:
 -What I Changed:
 
 4.Removed URL tracking parameters like utm_source, gclid and fbclid while checking duplicates.
+
 5.Improved city normalization to handle different city names and capitalization.
+
 6.Used pathlib to make sure the jobs data loads regardless of the folder from which the program is run.
 
 -What I Added:
 
 7.Added a search() function to filter jobs by city, role and fresher eligibility.
+
 8.Added an HTTP /jobs API using Python's built-in http.server module to return results as JSON.
+
 9.Added four tests for search and API functionality. All seven tests are passing.
 
 -What I Didn't Use:
